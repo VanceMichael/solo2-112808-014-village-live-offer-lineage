@@ -1,0 +1,16 @@
+[
+  {
+    "id": "BCR1",
+    "source_order": "C85",
+    "offer": "B3",
+    "reply": "accepted",
+    "received_at": "2026-12-05T10:55:00Z"
+  },
+  {
+    "id": "BCR2",
+    "source_order": "C86",
+    "offer": "B3",
+    "reply": "refused",
+    "received_at": "2026-12-05T10:56:00Z"
+  }
+]

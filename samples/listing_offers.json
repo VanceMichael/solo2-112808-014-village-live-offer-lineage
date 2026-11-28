@@ -6,7 +6,10 @@
     "revision": 1,
     "parcels": "S1,S3",
     "from": "2026-12-05T10:00:00Z",
-    "to": "2026-12-05T11:00:00Z"
+    "to": "2026-12-05T11:00:00Z",
+    "dispatch_on": "2026-12-09",
+    "stated_origin": "valley",
+    "stated_weight_g": 300
   },
   {
     "id": "B2",
@@ -15,7 +18,10 @@
     "revision": 1,
     "parcels": "S1,S3",
     "from": "2026-12-05T10:00:00Z",
-    "to": "2026-12-05T10:35:00Z"
+    "to": "2026-12-05T10:35:00Z",
+    "dispatch_on": "2026-12-09",
+    "stated_origin": "valley",
+    "stated_weight_g": 300
   },
   {
     "id": "B3",
@@ -24,6 +30,9 @@
     "revision": 2,
     "parcels": "S2,S3",
     "from": "2026-12-05T10:35:00Z",
-    "to": null
+    "to": null,
+    "dispatch_on": "2026-12-09",
+    "stated_origin": "east",
+    "stated_weight_g": 350
   }
 ]

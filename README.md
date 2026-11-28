@@ -23,7 +23,12 @@ items 的 evidence_ids 与 listing_offers 的 parcels 都按逗号隔开的稳�
 - `items` 包含 `id`、`supplier`、`origin`、`weight_g`、`capacity`、`evidence_ids`。
 - `policy` 包含 `id`、`channel_code`、`kind`。
 - `quotas` 包含 `id`、`item`、`channel_code`、`quota`、`transfer_after`。
-- `listing_offers` 包含 `id`、`channel_code`、`listing`、`revision`、`parcels`、`from`、`to`。
+- `listing_offers` 包含 `id`、`channel_code`、`listing`、`revision`、`parcels`、`from`、`to`、`dispatch_on`、`stated_origin`、`stated_weight_g`。
 - `order_callbacks` 包含 `id`、`channel_code`、`listing`、`revision`、`order_ref`、`kind`、`units`、`occurred_at`、`received_at`。
 - `supplier_facts` 包含 `id`、`order_ref`、`item`、`units`、`package_ref`、`event`、`occurred_at`。
 - `transfer_policy` 包含 `id`、`item`、`requires_confirmation`。
+
+listing_offers 的 dispatch_on 为约定首批发送日期，stated_origin 和 stated_weight_g 对应组合中的主商品。该组合最后一件是另列声明的茶包。
+
+`buyer_replies` 买家通过渠道对替代承诺的原始答复。source_order 为原订单，offer 对应新展示版本，不改变已发货包件事实。
+- `buyer_replies` 包含 `id`、`source_order`、`offer`、`reply`、`received_at`。

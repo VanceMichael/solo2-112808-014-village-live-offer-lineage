@@ -114,6 +114,20 @@ const references = [
     "",
     "items",
     "id"
+  ],
+  [
+    "buyer_replies",
+    "source_order",
+    "",
+    "order_callbacks",
+    "order_ref"
+  ],
+  [
+    "buyer_replies",
+    "offer",
+    "",
+    "listing_offers",
+    "id"
   ]
 ];
 
@@ -131,6 +145,10 @@ test('来源中用于关联的记录编号可定位', () => {
   }
 });
 
-test('原始材料保留相关记录的关联或时点', () => {
+test('原始资料可按业务编号和时点交叉核对', () => {
   assert.ok(Date.parse(samples.order_callbacks.find((row) => row.id === 'T2').received_at) > Date.parse(samples.listing_offers.find((row) => row.id === 'B3').from));
+  const unknown = samples.order_callbacks.find(({ order_ref, occurred_at }) => order_ref === 'C88' && occurred_at === null);
+  assert.equal(samples.listing_offers.filter(({ listing }) => listing === unknown.listing).length, 2);
+  assert.notEqual(samples.buyer_replies[0].reply, samples.buyer_replies[1].reply);
+  assert.equal(samples.supplier_facts.find(({ id }) => id === 'F1').order_ref, samples.buyer_replies[0].source_order);
 });

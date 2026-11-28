@@ -6,5 +6,6 @@
   "listing_offers",
   "order_callbacks",
   "supplier_facts",
-  "transfer_policy"
+  "transfer_policy",
+  "buyer_replies"
 ]
