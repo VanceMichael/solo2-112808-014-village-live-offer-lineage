@@ -146,9 +146,15 @@ test('来源中用于关联的记录编号可定位', () => {
 });
 
 test('原始资料可按业务编号和时点交叉核对', () => {
+  const proposed = samples.listing_offers.find(({ publication }) => publication === 'draft');
+  const [mainParcel, teaParcel] = proposed.parcels.split(',').map((id) => samples.items.find((item) => item.id === id));
+  const mainEvidence = samples.evidence.find(({ id }) => id === mainParcel.evidence_ids);
+  assert.equal(mainEvidence.category, mainParcel.category);
+  assert.notEqual(proposed.stated_category, mainParcel.category);
+  assert.equal(proposed.tea_statement.category, teaParcel.category);
   assert.ok(Date.parse(samples.order_callbacks.find((row) => row.id === 'T2').received_at) > Date.parse(samples.listing_offers.find((row) => row.id === 'B3').from));
   const unknown = samples.order_callbacks.find(({ order_ref, occurred_at }) => order_ref === 'C88' && occurred_at === null);
-  assert.equal(samples.listing_offers.filter(({ listing }) => listing === unknown.listing).length, 2);
+  assert.equal(samples.listing_offers.filter(({ listing, publication }) => listing === unknown.listing && publication === 'published').length, 2);
   assert.notEqual(samples.buyer_replies[0].reply, samples.buyer_replies[1].reply);
   assert.equal(samples.supplier_facts.find(({ id }) => id === 'F1').order_ref, samples.buyer_replies[0].source_order);
 });

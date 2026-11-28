@@ -9,7 +9,14 @@
     "to": "2026-12-05T11:00:00Z",
     "dispatch_on": "2026-12-09",
     "stated_origin": "valley",
-    "stated_weight_g": 300
+    "stated_weight_g": 300,
+    "stated_category": "柿果干",
+    "tea_statement": {
+      "category": "袋泡茶",
+      "origin": "north",
+      "weight_g": 100
+    },
+    "publication": "published"
   },
   {
     "id": "B2",
@@ -21,7 +28,14 @@
     "to": "2026-12-05T10:35:00Z",
     "dispatch_on": "2026-12-09",
     "stated_origin": "valley",
-    "stated_weight_g": 300
+    "stated_weight_g": 300,
+    "stated_category": "柿果干",
+    "tea_statement": {
+      "category": "袋泡茶",
+      "origin": "north",
+      "weight_g": 100
+    },
+    "publication": "published"
   },
   {
     "id": "B3",
@@ -33,6 +47,32 @@
     "to": null,
     "dispatch_on": "2026-12-09",
     "stated_origin": "east",
-    "stated_weight_g": 350
+    "stated_weight_g": 350,
+    "stated_category": "柿果干",
+    "tea_statement": {
+      "category": "袋泡茶",
+      "origin": "north",
+      "weight_g": 100
+    },
+    "publication": "published"
+  },
+  {
+    "id": "B4",
+    "channel_code": "StreamB",
+    "listing": "K-11",
+    "revision": 3,
+    "parcels": "S2,S3",
+    "from": null,
+    "to": null,
+    "dispatch_on": "2026-12-09",
+    "stated_origin": "east",
+    "stated_weight_g": 350,
+    "stated_category": "柿饼",
+    "tea_statement": {
+      "category": "袋泡茶",
+      "origin": "north",
+      "weight_g": 100
+    },
+    "publication": "draft"
   }
 ]

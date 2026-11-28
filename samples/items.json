@@ -5,7 +5,8 @@
     "origin": "valley",
     "weight_g": 300,
     "capacity": 12,
-    "evidence_ids": "P1"
+    "evidence_ids": "P1",
+    "category": "柿果干"
   },
   {
     "id": "S2",
@@ -13,7 +14,8 @@
     "origin": "east",
     "weight_g": 350,
     "capacity": 20,
-    "evidence_ids": "P2"
+    "evidence_ids": "P2",
+    "category": "柿果干"
   },
   {
     "id": "S3",
@@ -21,6 +23,7 @@
     "origin": "north",
     "weight_g": 100,
     "capacity": 12,
-    "evidence_ids": "P3"
+    "evidence_ids": "P3",
+    "category": "袋泡茶"
   }
 ]

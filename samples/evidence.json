@@ -5,7 +5,8 @@
     "origin": "valley",
     "weight_g": 300,
     "cover_from": "2026-12-01",
-    "cover_to": "2026-12-10"
+    "cover_to": "2026-12-10",
+    "category": "柿果干"
   },
   {
     "id": "P2",
@@ -13,7 +14,8 @@
     "origin": "east",
     "weight_g": 350,
     "cover_from": "2026-12-04",
-    "cover_to": "2026-12-15"
+    "cover_to": "2026-12-15",
+    "category": "柿果干"
   },
   {
     "id": "P3",
@@ -21,6 +23,7 @@
     "origin": "north",
     "weight_g": 100,
     "cover_from": "2026-12-01",
-    "cover_to": "2026-12-20"
+    "cover_to": "2026-12-20",
+    "category": "袋泡茶"
   }
 ]
