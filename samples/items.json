@@ -1,0 +1,26 @@
+[
+  {
+    "id": "S1",
+    "supplier": "Lake",
+    "origin": "valley",
+    "weight_g": 300,
+    "capacity": 12,
+    "evidence_ids": "P1"
+  },
+  {
+    "id": "S2",
+    "supplier": "Stone",
+    "origin": "east",
+    "weight_g": 350,
+    "capacity": 20,
+    "evidence_ids": "P2"
+  },
+  {
+    "id": "S3",
+    "supplier": "Tea",
+    "origin": "north",
+    "weight_g": 100,
+    "capacity": 12,
+    "evidence_ids": "P3"
+  }
+]

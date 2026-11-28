@@ -1,0 +1,26 @@
+[
+  {
+    "id": "P1",
+    "supplier": "Lake",
+    "origin": "valley",
+    "weight_g": 300,
+    "cover_from": "2026-12-01",
+    "cover_to": "2026-12-10"
+  },
+  {
+    "id": "P2",
+    "supplier": "Stone",
+    "origin": "east",
+    "weight_g": 350,
+    "cover_from": "2026-12-04",
+    "cover_to": "2026-12-15"
+  },
+  {
+    "id": "P3",
+    "supplier": "Tea",
+    "origin": "north",
+    "weight_g": 100,
+    "cover_from": "2026-12-01",
+    "cover_to": "2026-12-20"
+  }
+]

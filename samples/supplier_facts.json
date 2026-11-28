@@ -1,0 +1,20 @@
+[
+  {
+    "id": "F1",
+    "order_ref": "C85",
+    "item": "S3",
+    "units": 5,
+    "package_ref": "PT44",
+    "event": "shipped",
+    "occurred_at": "2026-12-05T10:37:00Z"
+  },
+  {
+    "id": "F2",
+    "order_ref": "C86",
+    "item": "S1",
+    "units": 5,
+    "package_ref": "PT50",
+    "event": "waiting_stock",
+    "occurred_at": "2026-12-05T10:46:00Z"
+  }
+]

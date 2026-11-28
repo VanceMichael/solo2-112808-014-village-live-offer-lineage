@@ -1,0 +1,16 @@
+[
+  {
+    "id": "Q1",
+    "item": "S1",
+    "channel_code": "StreamA",
+    "quota": 6,
+    "transfer_after": "2026-12-05T18:00:00Z"
+  },
+  {
+    "id": "Q2",
+    "item": "S1",
+    "channel_code": "StreamB",
+    "quota": 6,
+    "transfer_after": "2026-12-05T18:00:00Z"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "C1",
+    "channel_code": "StreamA",
+    "kind": "by_version"
+  },
+  {
+    "id": "C2",
+    "channel_code": "StreamB",
+    "kind": "by_slot"
+  }
+]
