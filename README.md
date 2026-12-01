@@ -7,10 +7,12 @@
 ```sh
 npm ci --offline
 npm test
-npm run sources
+npm run sources      # 原始演练资料，默认 8040
+npm start            # 货盘承诺服务，默认 8050
 ```
 
-默认在本机 8040 端口读取演练资料，环境变量 `PORT` 可更改监听端口。
+`npm run sources` 默认在本机 8040 端口读取演练资料，环境变量 `PORT` 可更改监听端口。
+`npm start` 在 8050 端口提供下面的承诺服务（`PORT`、`HOST` 可改）。
 `GET /feeds` 返回资料名称清单，`GET /feeds/资料名` 返回对应原始记录的 JSON 数组。所有资料也可直接从 `samples` 读取。
 测试检查资料与读取接口、来源记录之间的关联和原始记录内容。
 
@@ -32,3 +34,32 @@ listing_offers 的 dispatch_on 为约定首批发送日期。stated_origin、sta
 
 `buyer_replies` 买家通过渠道对替代承诺的原始答复。source_order 为原订单，offer 对应新展示版本，不改变已发货包件事实。
 - `buyer_replies` 包含 `id`、`source_order`、`offer`、`reply`、`received_at`。
+
+## 承诺服务
+
+`sources/offer-service.mjs` 把上面这些事实推导成可执行的承诺判定，`sources/app.mjs` 只做 HTTP 映射。
+
+### 判定规则
+
+- **一版货盘能否讲**：品类、产地、净重、发货日期段任一项跨到不适用批号，或材料与批号不符、缺失，或草稿未发布，整版 `unavailable`，不沿用旧声明；只有提醒项时为 `paused`；全部成立才 `available`（`speakable`）。
+- **生效承诺的识别**：`by_version` 渠道先看回调里的广告版本；`by_slot` 渠道只看 `occurred_at` 落在哪次操作窗口。操作窗口 = 下一版开始与本版 `to` 中较早者，所以旧上架号取消后，空档里的补传订单不会顺延成正播组合。
+- **说不清就暂挂**：回调缺少可定位的版本/时间时，订单为 `pending`，保留所有可能货盘的可能用货量，`actions` 要求向平台确认，绝不择一发货。
+- **订单状态**：`pending`（承诺待平台证据）/ `awaiting_confirmation`（承诺已定但需供方确认、买家同意替代、或买家拒绝）/ `confirmed`（可交仓库）/ `shipped`（供方已发，保留真实货盘与供货范围）/ `action_required`（退款不明、替代货声明不成立、余量不足、承诺冲突）/ `cancelled`（退款已回执）。
+- **逐件核算**：组合订单只发出其中一项时，已发项记 `shipped`，其余项仍按原承诺保留占用。
+- **退款不明**：`action_required` 且保留可能用量；同一件货不得再配给订单。
+- **渠道份额**：`as_of` 早于 `transfer_after` 时 `transferable=0`；`transfer_policy.requires_confirmation` 为真时，到点后也只能列为待供方确认（`transfer_pending_confirmation`），不算可调剂。
+
+### 接口
+
+| 方法与路径 | 用途 |
+| --- | --- |
+| `GET /offers`、`GET /offers/:id` | 每一版货盘的陈述、阻塞项与停用原因 |
+| `GET /orders`、`GET /orders/:orderRef` | 订单判定、包裹归属、下一步动作 |
+| `POST /promises/resolve` | 客服按 `channel_code`、`listing` 加 `revision` 或 `occurred_at` 定位承诺；证据不足返回 `resolved:false` |
+| `GET /operations?as_of=` | 运营：跨渠道组合的真实余量、补偿清单、退款/接续方 |
+| `GET /views/host?listing=` | 主播：只含可讲承诺与暂不启用原因 |
+| `GET /views/warehouse?package=` | 仓库：只含可办理的发货，已发项不再列入待发 |
+| `GET /items/:item?as_of=` | 单批号占用分桶与各渠道份额、调剂状态 |
+| `GET /snapshot`、`GET /health` | 索引摘要与健康检查 |
+
+资料结构错误在启动时以 `SCHEMA` 抛出；未知订单/批号返回 404，方法和请求体错误返回 405/400。
